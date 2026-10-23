@@ -1,14 +1,17 @@
+import type { ReactNode } from "react";
 import { ProjectItem, type BranchStatus } from "./components/core/ProjectItem";
 import { SectionTitle } from "./components/core/SectionTitle";
 import { WorkItem } from "./components/core/WorkItem";
 
-const showcase = ["tools", "notes"];
+function Tech({ children }: { children: ReactNode }) {
+  return <span className="font-medium text-black">{children}</span>;
+}
 
 type Job = {
   role: string;
   org: string;
   dates: string;
-  desc: string;
+  desc: ReactNode;
   href?: string;
 };
 
@@ -18,19 +21,38 @@ const work: Job[] = [
     org: "VM Tech",
     dates: "jun 2025 to present",
     href: "https://oddy.al",
-    desc: "Owns Oddy end to end: the React Native marketplace app, its Next.js merchant site, and the EAS pipeline that ships both. Took map rendering from 30 to 60 fps by swapping component markers for plain images.",
+    desc: (
+      <>
+        Builds the Oddy app in <Tech>React Native</Tech> and{" "}
+        <Tech>Expo</Tech>, shipped through <Tech>EAS</Tech>. Runs its
+        merchant site on <Tech>Next.js</Tech>, <Tech>TanStack Query</Tech>,
+        and <Tech>Zustand</Tech>.
+      </>
+    ),
   },
   {
     role: "web developer",
     org: "Eurostep",
     dates: "may 2021 to jun 2025",
-    desc: "Four years on Oracle Commerce Cloud e-commerce builds in React and Express. Tutored junior developers through Eurostep Academy.",
+    desc: (
+      <>
+        Four years of <Tech>React</Tech> on{" "}
+        <Tech>Oracle Commerce Cloud</Tech> builds. Tutored junior developers
+        through Eurostep Academy.
+      </>
+    ),
   },
   {
     role: "web developer",
     org: "WowDigital",
     dates: "may 2020 to may 2021",
-    desc: "Built client React apps on Redux, plus branding and e-commerce sites on WordPress and OpenCart.",
+    desc: (
+      <>
+        <Tech>React</Tech> and <Tech>Redux</Tech> for client apps, plus{" "}
+        <Tech>WordPress</Tech> and <Tech>OpenCart</Tech> for branding and
+        e-commerce sites.
+      </>
+    ),
   },
   {
     role: "data analyst intern",
@@ -44,7 +66,12 @@ const education: Job = {
   role: "bsc software engineering",
   org: "Canadian Institute of Technology",
   dates: "2016 to 2019",
-  desc: "Thesis: a Java tool that migrated SQL schemas and data into MongoDB.",
+  desc: (
+    <>
+      Thesis: a <Tech>Java</Tech> tool that migrated <Tech>SQL</Tech>{" "}
+      schemas and data into <Tech>MongoDB</Tech>.
+    </>
+  ),
 };
 
 type Branch = {
@@ -62,10 +89,10 @@ const projects: Branch[] = [
     status: "growing",
   },
   {
-    name: "sql to nosql migrator",
-    desc: "schema and data migration, SQL Server to MongoDB",
-    href: "https://github.com/kdingu/sql-nosql-migrator",
-    status: "dormant",
+    name: "umbra",
+    desc: "mindfulness through museum art",
+    href: "https://umbra.dingu.org",
+    status: "growing",
   },
 ];
 
@@ -119,7 +146,7 @@ export default function Home() {
           </p>
         </div>
 
-        <SectionTitle>work</SectionTitle>
+        <SectionTitle>Work</SectionTitle>
         <ul className="mt-6 space-y-8">
           {work.map((job) => (
             <li key={`${job.role}-${job.org}`}>
@@ -129,7 +156,7 @@ export default function Home() {
         </ul>
 
         <div className="mt-12">
-          <SectionTitle>education</SectionTitle>
+          <SectionTitle>Education</SectionTitle>
           <ul className="mt-6">
             <li>
               <WorkItem {...education} />
@@ -138,23 +165,12 @@ export default function Home() {
         </div>
 
         <div className="mt-12">
-          <SectionTitle>projects</SectionTitle>
+          <SectionTitle>Projects</SectionTitle>
           <ul className="mt-6 space-y-8">
             {projects.map((p) => (
               <li key={p.name}>
                 <ProjectItem {...p} />
               </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="mt-12">
-          <h2 className="text-sm font-medium text-black">
-            what&rsquo;s coming
-          </h2>
-          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-stone-500">
-            {showcase.map((item) => (
-              <li key={item}>{item}</li>
             ))}
           </ul>
         </div>
