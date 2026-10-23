@@ -46,7 +46,18 @@ const jsonLd = {
       "@id": personId,
       name: "Klaidi Dingu",
       url: SITE_URL,
-      sameAs: ["https://github.com/kdingu", "https://dingu.org"],
+      jobTitle: "Frontend & Mobile Engineer",
+      worksFor: { "@type": "Organization", name: "VM Tech" },
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "Canadian Institute of Technology",
+      },
+      knowsAbout: ["React", "React Native", "TypeScript", "Next.js", "Expo"],
+      sameAs: [
+        "https://github.com/kdingu",
+        "https://linkedin.com/in/klaidi-dingu-092880108",
+        "https://dingu.org",
+      ],
     },
     {
       "@type": "WebSite",
