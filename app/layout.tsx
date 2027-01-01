@@ -5,6 +5,7 @@ import {
   SITE_URL,
   SITE_TITLE,
   SITE_DESCRIPTION,
+  JOB_TITLE,
   personId,
   websiteId,
   webpageId,
@@ -46,7 +47,7 @@ const jsonLd = {
       "@id": personId,
       name: "Klaidi Dingu",
       url: SITE_URL,
-      jobTitle: "Frontend & Mobile Engineer",
+      jobTitle: JOB_TITLE,
       worksFor: { "@type": "Organization", name: "VM Tech" },
       alumniOf: {
         "@type": "CollegeOrUniversity",
