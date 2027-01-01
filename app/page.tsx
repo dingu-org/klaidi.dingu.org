@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { ProjectItem, type BranchStatus } from "./components/core/ProjectItem";
 import { SectionTitle } from "./components/core/SectionTitle";
 import { WorkItem } from "./components/core/WorkItem";
+import { JOB_TITLE } from "@/lib/site";
 
 function Tech({ children }: { children: ReactNode }) {
   return <span className="font-medium text-black">{children}</span>;
@@ -17,7 +18,7 @@ type Job = {
 
 const work: Job[] = [
   {
-    role: "web engineer",
+    role: JOB_TITLE,
     org: "VM Tech",
     dates: "jun 2025 to present",
     href: "https://oddy.al",
@@ -136,7 +137,7 @@ export default function Home() {
 
         <div className="mt-4 max-w-[560px] space-y-3 pb-12 text-sm/relaxed text-pretty text-black">
           <p>
-            I&rsquo;m Klaidi, a developer based in Tirana, Albania. I build
+            I&rsquo;m Klaidi, a {JOB_TITLE} based in Tirana, Albania. I build
             small, practical software, mostly through dingu.org, where side
             projects get planted and some grow into real tools.
           </p>
