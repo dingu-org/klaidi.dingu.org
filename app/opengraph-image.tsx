@@ -40,7 +40,7 @@ export default function Image() {
             display: "flex",
             marginTop: 16,
             fontSize: 28,
-            color: "#78716c",
+            color: "#6f6863",
           }}
         >
           personal site and portfolio

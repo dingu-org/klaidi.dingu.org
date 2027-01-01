@@ -13,10 +13,10 @@ export function ProjectItem({ name, desc, status, href }: ProjectItemProps) {
       <div className="min-w-0">
         <p>
           <span className="font-medium">{name}</span>
-          <span aria-hidden="true" className="mx-2 text-stone-400">
+          <span aria-hidden="true" className="mx-2 text-muted">
             ·
           </span>
-          <span className="text-stone-500">{status}</span>
+          <span className="text-muted">{status}</span>
         </p>
         <p className="mt-0.5 text-pretty">{desc}</p>
       </div>

@@ -2,6 +2,10 @@ import type { ReactNode } from "react";
 import { ProjectItem, type BranchStatus } from "./components/core/ProjectItem";
 import { SectionTitle } from "./components/core/SectionTitle";
 import { WorkItem } from "./components/core/WorkItem";
+import type { Period } from "@/lib/period";
+
+// Rebuild daily so the current job's duration keeps counting.
+export const revalidate = 86400;
 
 function Tech({ children }: { children: ReactNode }) {
   return <span className="font-medium text-black">{children}</span>;
@@ -10,7 +14,7 @@ function Tech({ children }: { children: ReactNode }) {
 type Job = {
   role: string;
   org: string;
-  dates: string;
+  period: Period;
   desc: ReactNode;
   href?: string;
 };
@@ -19,7 +23,7 @@ const work: Job[] = [
   {
     role: "web engineer",
     org: "VM Tech",
-    dates: "jun 2025 to present",
+    period: { start: "2025-06" },
     href: "https://oddy.al",
     desc: (
       <>
@@ -33,7 +37,7 @@ const work: Job[] = [
   {
     role: "web developer",
     org: "Eurostep",
-    dates: "may 2021 to jun 2025",
+    period: { start: "2021-05", end: "2025-06" },
     desc: (
       <>
         Four years of <Tech>React</Tech> on{" "}
@@ -45,7 +49,7 @@ const work: Job[] = [
   {
     role: "web developer",
     org: "WowDigital",
-    dates: "may 2020 to may 2021",
+    period: { start: "2020-05", end: "2021-05" },
     desc: (
       <>
         <Tech>React</Tech> and <Tech>Redux</Tech> for client apps, plus{" "}
@@ -57,7 +61,7 @@ const work: Job[] = [
   {
     role: "data analyst intern",
     org: "Deloitte Albania & Kosova",
-    dates: "jul 2019 to nov 2019",
+    period: { start: "2019-07", end: "2019-11" },
     desc: "Studied how clients used their software and found places to cut licensing costs.",
   },
 ];
@@ -65,7 +69,7 @@ const work: Job[] = [
 const education: Job = {
   role: "bsc software engineering",
   org: "Canadian Institute of Technology",
-  dates: "2016 to 2019",
+  period: { start: "2016", end: "2019" },
   desc: (
     <>
       Thesis: a <Tech>Java</Tech> tool that migrated <Tech>SQL</Tech>{" "}
@@ -122,10 +126,10 @@ export default function Home() {
 
         <h1 className="text-sm/relaxed text-black">
           <span className="font-medium">klaidi.dingu.org</span>
-          <span aria-hidden="true" className="mx-2 text-stone-400">
+          <span aria-hidden="true" className="mx-2 text-muted">
             ·
           </span>
-          <span className="text-stone-500">
+          <span className="text-muted">
             still growing
             <span
               aria-hidden="true"
@@ -184,19 +188,19 @@ export default function Home() {
           </a>
           <a
             href="https://github.com/kdingu"
-            className="text-sm text-stone-500 transition-colors duration-100 ease-linear hover:text-black"
+            className="text-sm text-muted transition-colors duration-100 ease-linear hover:text-black"
           >
             github
           </a>
           <a
             href="https://linkedin.com/in/klaidi-dingu-092880108"
-            className="text-sm text-stone-500 transition-colors duration-100 ease-linear hover:text-black"
+            className="text-sm text-muted transition-colors duration-100 ease-linear hover:text-black"
           >
             linkedin
           </a>
           <a
             href="https://dingu.org"
-            className="text-sm text-stone-500 transition-colors duration-100 ease-linear hover:text-black"
+            className="text-sm text-muted transition-colors duration-100 ease-linear hover:text-black"
           >
             dingu.org
           </a>
