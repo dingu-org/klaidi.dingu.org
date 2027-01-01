@@ -1,18 +1,19 @@
 import type { ReactNode } from "react";
+import { formatDuration, formatYears, type Period } from "@/lib/period";
 
 type WorkItemProps = {
   role: string;
   org: string;
-  dates: string;
+  period: Period;
   desc: ReactNode;
   href?: string;
 };
 
-export function WorkItem({ role, org, dates, desc, href }: WorkItemProps) {
+export function WorkItem({ role, org, period, desc, href }: WorkItemProps) {
   return (
     <div className="text-sm/relaxed text-black">
       <p className="font-medium">{role}</p>
-      <p className="text-stone-500">
+      <p className="text-muted">
         {href ? (
           <a
             href={href}
@@ -23,10 +24,10 @@ export function WorkItem({ role, org, dates, desc, href }: WorkItemProps) {
         ) : (
           org
         )}
-        <span aria-hidden="true" className="mx-2 text-stone-400">
-          ·
-        </span>
-        <span className="text-stone-400">{dates}</span>
+        <span aria-hidden="true">&nbsp;·</span>{" "}
+        <span className="whitespace-nowrap text-black">{formatDuration(period)}</span>
+        <span aria-hidden="true">&nbsp;·</span>{" "}
+        <span className="whitespace-nowrap">{formatYears(period)}</span>
       </p>
       <p className="mt-2 w-full text-pretty text-stone-600">{desc}</p>
     </div>

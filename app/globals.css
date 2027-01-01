@@ -4,6 +4,8 @@
   --color-paper: #f8f7f4;
   --color-wash: #f1efe9;
   --color-signal: oklch(0.55 0.09 120);
+  /* Secondary text. Keep at 4.5:1 or more on paper; stone-500 falls just short. */
+  --color-muted: #6f6863;
 
   --font-sans: var(--font-plex-mono, "IBM Plex Mono"), monospace;
   --font-mono: var(--font-plex-mono, "IBM Plex Mono"), monospace;
